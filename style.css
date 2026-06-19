@@ -1,0 +1,380 @@
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #E8CC80;
+      --gold-dim: #8A6E2F;
+      --onyx: #0D0D0D;
+      --onyx-2: #141414;
+      --onyx-3: #1C1C1C;
+      --ivory: #FAF7F2;
+      --champagne: #F5EDD6;
+      --smoke: #9A9589;
+      --smoke-dim: #5A564F;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--onyx);
+      color: var(--ivory);
+      overflow-x: hidden;
+    }
+
+    /* ─── NAVBAR ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.25rem 4rem;
+      background: rgba(13,13,13,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 0.5px solid rgba(201,168,76,0.15);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      color: var(--smoke);
+      text-decoration: none;
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--ivory); }
+    .nav-cta {
+      background: transparent;
+      border: 0.5px solid var(--gold);
+      color: var(--gold);
+      padding: 0.55rem 1.5rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .nav-cta:hover { background: var(--gold); color: var(--onyx); }
+
+    /* ─── HERO ─── */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      padding-top: 5rem;
+    }
+    #particle-canvas {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--gold); font-weight: 500;
+      margin-bottom: 1.75rem;
+    }
+    .hero-eyebrow::before, .hero-eyebrow::after {
+      content: ''; display: block; width: 32px; height: 0.5px;
+      background: var(--gold-dim);
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 7vw, 6.5rem);
+      line-height: 1.05;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      margin-bottom: 1.5rem;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+    .hero-subtitle {
+      font-size: 1rem;
+      color: var(--smoke);
+      font-weight: 300;
+      max-width: 480px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.7;
+      letter-spacing: 0.01em;
+    }
+    .hero-actions { display: flex; align-items: center; gap: 1.5rem; justify-content: center; }
+    .btn-gold {
+      background: var(--gold);
+      color: var(--onyx);
+      border: none;
+      padding: 0.85rem 2.5rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-gold:hover { background: var(--gold-light); transform: translateY(-1px); }
+    .btn-ghost {
+      background: transparent; border: none;
+      color: var(--smoke);
+      font-size: 0.8rem; letter-spacing: 0.1em;
+      text-transform: uppercase; font-weight: 500;
+      cursor: pointer;
+      display: flex; align-items: center; gap: 0.4rem;
+      transition: color 0.2s;
+      padding: 0;
+    }
+    .btn-ghost:hover { color: var(--ivory); }
+    .btn-ghost svg { transition: transform 0.2s; }
+    .btn-ghost:hover svg { transform: translateX(3px); }
+    .hero-scroll {
+      position: absolute; bottom: 2.5rem; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--smoke-dim); font-weight: 500;
+    }
+    .scroll-line {
+      width: 0.5px; height: 48px;
+      background: linear-gradient(to bottom, var(--gold-dim), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%,100% { opacity: 0.3; } 50% { opacity: 1; }
+    }
+
+    /* ─── DIVIDER ─── */
+    .gold-rule {
+      border: none;
+      height: 0.5px;
+      background: linear-gradient(to right, transparent, var(--gold-dim), transparent);
+      margin: 0 4rem;
+    }
+
+    /* ─── FEATURES ─── */
+    #features {
+      padding: 7rem 4rem;
+      background: var(--onyx-2);
+    }
+    .section-label {
+      font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--gold); font-weight: 500; margin-bottom: 1rem;
+    }
+    .section-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 400; line-height: 1.15;
+      max-width: 520px;
+      margin-bottom: 4rem;
+    }
+    .feature-card {
+      background: var(--onyx-3);
+      border: 0.5px solid rgba(201,168,76,0.1);
+      padding: 2.5rem;
+      height: 100%;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .feature-card:hover {
+      border-color: rgba(201,168,76,0.35);
+      transform: translateY(-4px);
+    }
+    .feature-icon {
+      width: 44px; height: 44px;
+      border: 0.5px solid var(--gold-dim);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.75rem;
+    }
+    .feature-icon svg { width: 20px; height: 20px; stroke: var(--gold); fill: none; stroke-width: 1.5; }
+    .feature-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; font-weight: 400;
+      margin-bottom: 0.75rem;
+    }
+    .feature-desc {
+      font-size: 0.88rem; color: var(--smoke);
+      line-height: 1.75; font-weight: 300;
+    }
+
+    /* ─── STATS ─── */
+    #stats {
+      padding: 6rem 4rem;
+      background: var(--champagne);
+    }
+    #stats .section-label { color: var(--gold-dim); }
+    #stats .section-heading { color: var(--onyx); }
+    .stat-block { text-align: center; }
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 600;
+      color: var(--onyx);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    .stat-number span { color: var(--gold-dim); }
+    .stat-label {
+      font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--smoke-dim); font-weight: 500;
+    }
+    .stat-divider {
+      width: 0.5px; background: rgba(13,13,13,0.15);
+      align-self: stretch; margin: 0 auto;
+    }
+
+    /* ─── TESTIMONIAL ─── */
+    #testimonial {
+      padding: 8rem 4rem;
+      background: var(--onyx);
+      text-align: center;
+    }
+    .quote-mark {
+      font-family: 'Playfair Display', serif;
+      font-size: 6rem; line-height: 0.5;
+      color: var(--gold-dim); margin-bottom: 2rem;
+      display: block;
+    }
+    .quote-text {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+      font-weight: 400; font-style: italic;
+      line-height: 1.55; max-width: 720px; margin: 0 auto 2rem;
+      color: var(--ivory);
+    }
+    .quote-author {
+      font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--smoke); font-weight: 500;
+    }
+    .quote-author strong { color: var(--gold); }
+
+    /* ─── APP PREVIEW ─── */
+    #app-preview {
+      padding: 7rem 4rem;
+      background: var(--onyx-2);
+    }
+    .app-phone {
+      width: 260px; margin: 0 auto;
+      background: var(--onyx-3);
+      border: 0.5px solid rgba(201,168,76,0.25);
+      border-radius: 32px;
+      padding: 1.5rem;
+      position: relative;
+    }
+    .phone-notch {
+      width: 80px; height: 8px;
+      background: var(--onyx);
+      border-radius: 4px;
+      margin: 0 auto 1.25rem;
+    }
+    .phone-screen-label {
+      font-size: 0.65rem; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--smoke); margin-bottom: 1rem; text-align: center;
+    }
+    .phone-balance {
+      text-align: center; margin-bottom: 1.25rem;
+    }
+    .phone-balance-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; color: var(--ivory); font-weight: 600;
+    }
+    .phone-balance-label {
+      font-size: 0.65rem; color: var(--smoke); letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    .phone-chart {
+      height: 60px; position: relative; margin-bottom: 1.25rem;
+    }
+    .phone-chart svg { width: 100%; height: 100%; }
+    .phone-asset-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0.6rem 0;
+      border-top: 0.5px solid rgba(255,255,255,0.06);
+      font-size: 0.72rem;
+    }
+    .phone-asset-name { color: var(--smoke); letter-spacing: 0.04em; }
+    .phone-asset-val { color: var(--ivory); font-weight: 500; }
+    .phone-asset-chg { color: #6FCF97; font-size: 0.65rem; }
+
+    /* ─── CTA ─── */
+    #cta {
+      padding: 8rem 4rem;
+      text-align: center;
+      background: var(--onyx-3);
+      border-top: 0.5px solid rgba(201,168,76,0.12);
+    }
+    #cta .section-heading {
+      max-width: 600px; margin: 0 auto 1rem;
+    }
+    #cta .section-heading em { font-style: italic; color: var(--gold); }
+    #cta p {
+      color: var(--smoke); font-size: 0.95rem; line-height: 1.7;
+      max-width: 440px; margin: 0 auto 2.5rem;
+    }
+    .email-form {
+      display: flex; gap: 0; max-width: 420px; margin: 0 auto;
+      border: 0.5px solid var(--gold-dim);
+    }
+    .email-form input {
+      flex: 1; background: transparent;
+      border: none; outline: none;
+      padding: 0.85rem 1.25rem;
+      color: var(--ivory); font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+    }
+    .email-form input::placeholder { color: var(--smoke-dim); }
+    .email-form button {
+      background: var(--gold); color: var(--onyx);
+      border: none; padding: 0.85rem 1.5rem;
+      font-size: 0.75rem; letter-spacing: 0.12em;
+      text-transform: uppercase; font-weight: 600;
+      font-family: 'Inter', sans-serif; cursor: pointer;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+    .email-form button:hover { background: var(--gold-light); }
+    .form-note {
+      margin-top: 0.85rem;
+      font-size: 0.72rem; color: var(--smoke-dim);
+      letter-spacing: 0.06em;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      padding: 3rem 4rem;
+      background: var(--onyx);
+      border-top: 0.5px solid rgba(255,255,255,0.05);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; color: var(--gold); letter-spacing: 0.08em;
+    }
+    .footer-links { display: flex; gap: 2rem; list-style: none; }
+    .footer-links a {
+      font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--smoke-dim); text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--smoke); }
+    .footer-copy {
+      font-size: 0.72rem; color: var(--smoke-dim); letter-spacing: 0.06em;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      #features, #stats, #testimonial, #app-preview, #cta { padding: 4rem 1.5rem; }
+      .gold-rule { margin: 0 1.5rem; }
+      footer { flex-direction: column; gap: 1.5rem; text-align: center; }
+      .footer-links { justify-content: center; }
+      .email-form { flex-direction: column; }
+    }
